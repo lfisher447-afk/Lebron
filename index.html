@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Payment Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .payment-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 350px;
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #333;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #555;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  input:focus {
+    outline: none;
+    border-color: #0056b3;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  button:hover {
+    background-color: #004494;
+  }
+</style>
+</head>
+<body>
+
+  <div class="payment-container">
+    <h2>Enter Payment Details</h2>
+    <form id="payment-form">
+      <div class="form-group">
+        <label for="cc-name">Name on Card</label>
+        <input type="text" id="cc-name" autocomplete="cc-name" required>
+      </div>
+      <div class="form-group">
+        <label for="cc-number">Card Number</label>
+        <input type="text" id="cc-number" autocomplete="cc-number" placeholder="0000 0000 0000 0000" required>
+      </div>
+      <div class="form-group">
+        <label for="cc-exp">Expiration Date</label>
+        <input type="text" id="cc-exp" autocomplete="cc-exp" placeholder="MM/YY" required>
+      </div>
+      <div class="form-group">
+        <label for="cc-csc">Security Code (CVV)</label>
+        <input type="text" id="cc-csc" autocomplete="cc-csc" placeholder="123" required>
+      </div>
+      <button type="button" onclick="checkFields()">Review Autofilled Data</button>
+    </form>
+  </div>
+
+  <script>
+    function checkFields() {
+      // This script attempts to read the value in the text box.
+      // Note: Browsers may enforce masking at the DOM level, meaning 
+      // JavaScript will only see the masked version (e.g., •••• 1234).
+      const cardNumber = document.getElementById('cc-number').value;
+      const cardName = document.getElementById('cc-name').value;
+      
+      if (cardNumber) {
+        alert("The browser filled the card field with:\n\n" + cardNumber);
+      } else {
+        alert("The fields are empty. Click inside them to trigger browser autofill.");
+      }
+    }
+  </script>
+
+</body>
+</html>
